@@ -1,0 +1,36 @@
+# Build
+.gradle/
+build/
+*.apk
+*.aab
+local.properties
+.kotlin/
+
+# IDE
+.idea/
+*.iml
+.vscode/
+
+# Signing, secrets (never commit)
+*.jks
+*.keystore
+keystore.properties
+*.pem
+.env
+
+# Benchmark outputs and fixtures (large, local)
+results/
+fixtures/
+benchmark/config.local.json
+*.perfetto-trace
+*.hprof
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# OS / tooling
+.DS_Store
+Thumbs.db
+.claude/
