@@ -93,6 +93,11 @@ fun LibraryScreen(
     val state by library.state.collectAsState()
     var menu by remember { mutableStateOf(false) }
 
+    // Thư viện rỗng: nội dung đầu tiên (trạng thái rỗng) đã sẵn sàng.
+    LaunchedEffect(state.loading, state.index.size) {
+        if (!state.loading && state.index.size == 0) vn.edu.lumagallery.app.FullyDrawn.signal()
+    }
+
     // Thu gọn dock khi cuộn xuống.
     var lastIndex by remember { mutableStateOf(0 to 0) }
     LaunchedEffect(gridState) {

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+    <application>
+        <!-- Cho phép Macrobenchmark/Perfetto/dumpsys đo app non-debuggable. Chỉ có ở build `benchmark`. -->
+        <profileable android:shell="true" tools:targetApi="q" />
+    </application>
+</manifest>

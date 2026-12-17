@@ -26,7 +26,8 @@ class AppContainer(app: Application) {
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
 
     val reader = MediaStoreReader(app.contentResolver)
-    val pipeline: ImagePipeline = FlavorBindings.createImagePipeline(app)
+    /** Tạo lười để build benchmark kịp áp cấu hình kỹ thuật từ intent trước khi pipeline xuất hiện. */
+    val pipeline: ImagePipeline by lazy { FlavorBindings.createImagePipeline(app) }
     val settings = SettingsStore(app)
     val albums = AlbumRepository(AlbumDatabase.create(app).dao())
 

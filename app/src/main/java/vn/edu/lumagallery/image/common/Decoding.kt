@@ -21,7 +21,12 @@ object Decoding {
     /** Kích thước đích giữ tỉ lệ, vừa trong khung [boxW]×[boxH], không phóng to quá nguồn. */
     fun fitWithin(srcW: Int, srcH: Int, boxW: Int, boxH: Int): Size {
         if (srcW <= 0 || srcH <= 0) return Size(boxW.coerceAtLeast(1), boxH.coerceAtLeast(1))
-        val scale = minOf(boxW.toFloat() / srcW, boxH.toFloat() / srcH, 1f)
+        // So cạnh dài với cạnh dài, cạnh ngắn với cạnh ngắn: không phụ thuộc việc `info.size` đã xoay theo EXIF hay chưa.
+        val srcLong = maxOf(srcW, srcH).toFloat()
+        val srcShort = minOf(srcW, srcH).toFloat()
+        val boxLong = maxOf(boxW, boxH).toFloat()
+        val boxShort = minOf(boxW, boxH).toFloat()
+        val scale = minOf(boxLong / srcLong, boxShort / srcShort, 1f)
         return Size((srcW * scale).toInt().coerceAtLeast(1), (srcH * scale).toInt().coerceAtLeast(1))
     }
 

@@ -12,6 +12,11 @@ import vn.edu.lumagallery.image.common.ImagePipeline
 object FlavorBindings {
     const val NAME = "baseline"
 
+    /** Baseline không có kỹ thuật nào để bật/tắt; hàm tồn tại để mã chung gọi như nhau ở hai flavor. */
+    fun applyBenchmarkConfig(spec: String?) = Unit
+
+    fun describeConfig(): String = NAME
+
     fun createImagePipeline(context: Context): ImagePipeline = BaselineImagePipeline(context)
 
     fun createLibrary(reader: MediaStoreReader, filter: MediaFilter, scope: CoroutineScope, changes: Flow<Unit>): MediaLibrary =

@@ -103,6 +103,8 @@ fun PhotoTile(
     } else null
     val load by rememberPipelineImage(request)
 
+    if (load is ImageLoad.Loaded) LaunchedEffect(Unit) { vn.edu.lumagallery.app.FullyDrawn.signal() }
+
     var coords by remember { mutableStateOf<LayoutCoordinates?>(null) }
     DisposableEffect(item?.id, coords) {
         val c = coords

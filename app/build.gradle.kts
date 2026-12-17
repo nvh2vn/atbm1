@@ -1,3 +1,5 @@
+import java.util.Properties
+
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
@@ -17,6 +19,23 @@ android {
         versionCode = 1
         versionName = "0.1.0"
     }
+
+    // Ký release bằng keystore cục bộ (keystore.properties, ngoài Git). Không có thì dùng khóa debug để vẫn build được.
+    val keystoreProps = Properties().apply {
+        val f = rootProject.file("keystore.properties")
+        if (f.exists()) f.inputStream().use { load(it) }
+    }
+    signingConfigs {
+        if (keystoreProps.containsKey("storeFile")) {
+            create("luma") {
+                storeFile = rootProject.file(keystoreProps.getProperty("storeFile"))
+                storePassword = keystoreProps.getProperty("storePassword")
+                keyAlias = keystoreProps.getProperty("keyAlias")
+                keyPassword = keystoreProps.getProperty("keyPassword")
+            }
+        }
+    }
+    val releaseSigning = signingConfigs.findByName("luma") ?: signingConfigs.getByName("debug")
 
     // Hai biến thể chung một codebase: chỉ khác implementation của pipeline ảnh và chính sách tài nguyên.
     flavorDimensions += "pipeline"
@@ -40,8 +59,14 @@ android {
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
-            // Ký release thật ở Phase 7 bằng keystore ngoài Git; tạm dùng khóa debug để cài thử.
-            signingConfig = signingConfigs.getByName("debug")
+            signingConfig = releaseSigning
+        }
+        // Build đo: giống hệt release (R8, không debuggable) nhưng có <profileable> và nhận cờ kỹ thuật qua intent.
+        create("benchmark") {
+            initWith(getByName("release"))
+            isDebuggable = false
+            matchingFallbacks += "release"
+            signingConfig = releaseSigning
         }
     }
 

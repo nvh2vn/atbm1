@@ -1,0 +1,18 @@
+{
+  "deviceSerial": "THAY_BANG_SERIAL",
+  "datasets": { "D02": "fixtures/D02" },
+  "datasetId": "D02",
+  "apkDir": "app/build/outputs/apk",
+  "buildType": "benchmark",
+  "scenarios": ["S01", "S03", "S04", "S05", "S07"],
+  "repetitions": 7,
+  "warmup": 1,
+  "cacheState": "app-cold",
+  "sampleIntervalSec": 1.5,
+  "seed": 2026,
+  "expectedMediaCount": 1000,
+  "optConfig": "all",
+  "cooldownSec": 20,
+  "maxBatteryTempC": 38,
+  "scenarioDurationSec": 60
+}
