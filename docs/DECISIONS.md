@@ -20,3 +20,13 @@ Mỗi quyết định ghi: ngày, nội dung, lý do, hệ quả. Quyết địn
 ## D-004 · 17/12/2026 · Thiết bị chạy/đo
 - `adb devices` không có thiết bị. Không có AVD. System image `android-37.0 google_apis_playstore_ps16k x86_64` trong SDK **chỉ là thư mục rỗng** (cài dở, chỉ có `.installer`), không có `cmdline-tools` nên không có `sdkmanager`/`avdmanager`. WHPX dùng được (`emulator -accel-check`). RAM máy phát triển 7,3 GB.
 - Hệ quả: chưa thể chạy app, test cử chỉ, instrumented test hay benchmark. Cần quyết định của chủ dự án (xem PROGRESS.md, Blocker).
+
+## D-005 · 17/12/2026 · Không có thiết bị, thời gian gấp
+- **Quyết định của chủ dự án:** "cứ code tiếp, chưa chạy"; phạm vi giữ nguyên, không chỉnh gì; thời gian gấp.
+- **Hệ quả (trung thực):** mọi thứ phụ thuộc thiết bị (chạy app, cử chỉ, animation, quyền, instrumented test, benchmark) **chưa được kiểm chứng**. Mỗi task chỉ được ghi ☑ khi đã chạy được thật (build, JVM unit test, lint). Phần chưa chạy trên máy ghi rõ "chưa kiểm chứng trên thiết bị" trong PROGRESS.md. Không có số liệu benchmark nào được tạo ra khi chưa đo thật.
+- Thứ tự ưu tiên khi gấp: lõi (P0, O1/O2/O4/O5/O6) → công cụ benchmark → P1 → P2.
+
+## D-006 · 17/12/2026 · Chi tiết triển khai khác chữ trong plan (cùng hành vi người dùng)
+- **Điều hướng và hero:** không dùng Navigation Compose / `SharedTransitionLayout`. Viewer là overlay trong cùng cây Compose với lưới; hero và vuốt-xuống-đóng tự animate theo bounds của ô (cách đã kiểm chứng trong prototype). Lý do: kiểm soát liên tục theo ngón tay, ít bề mặt API chưa thể thử trên máy. UX giống INTERACTION_SPEC I4/I7. Predictive back dùng `PredictiveBackHandler`.
+- **Bitmap:** cả hai flavor dùng `ImageDecoder.ALLOCATOR_SOFTWARE`, ARGB_8888, để byteCount tính được cho LRU và giống nhau giữa hai bản (hardware bitmap có thể là nghiên cứu riêng sau).
+- **Guard Baseline:** giới hạn decode đồng thời (4), từ chối ảnh có bitmap dự kiến > 128 MiB (placeholder lỗi, đếm), và trần tổng byte bitmap đang được giữ = `largeMemoryClass` MiB (request chờ khi vượt). Không downsample.

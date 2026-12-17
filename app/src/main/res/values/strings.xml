@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="a11y_loading_photo">Ảnh đang tải</string>
+    <string name="a11y_photo">Ảnh, %1$s</string>
+    <string name="a11y_video">Video, %1$s</string>
+    <string name="a11y_back">Quay lại</string>
+    <string name="a11y_more">Thêm tùy chọn</string>
+    <string name="a11y_info">Thông tin</string>
+    <string name="a11y_share">Chia sẻ</string>
+    <string name="a11y_favorite">Yêu thích</string>
+    <string name="a11y_unfavorite">Bỏ yêu thích</string>
+    <string name="a11y_delete">Xóa</string>
+    <string name="a11y_add_to_album">Thêm vào album</string>
+    <string name="a11y_close">Đóng</string>
+    <string name="a11y_zoom_in_grid">Phóng to lưới</string>
+    <string name="a11y_zoom_out_grid">Thu nhỏ lưới</string>
+</resources>
