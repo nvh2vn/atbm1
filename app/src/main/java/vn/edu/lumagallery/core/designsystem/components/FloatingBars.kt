@@ -132,7 +132,8 @@ fun BottomDock(
         AnimatedVisibility(visible = tab == MainTab.PHOTOS && !compact, enter = fadeIn(), exit = fadeOut()) {
             ViewModeSwitcher(viewMode, onViewMode)
         }
-        Box(Modifier.padding(start = gap)) { FloatingNavBar(tab, compact, onTab) }
+        // Spring có dampingRatio < 1 sẽ vượt đích: 8dp → 0dp đi qua giá trị âm, padding âm làm crash.
+        Box(Modifier.padding(start = gap.coerceAtLeast(0.dp))) { FloatingNavBar(tab, compact, onTab) }
     }
 }
 

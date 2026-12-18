@@ -150,7 +150,9 @@ fun ViewerOverlay(
         // Đang vuốt qua trang khác thì thu zoom/video: trạng thái theo trang đã tự reset; dừng video khi rời trang.
         LaunchedEffect(pager.currentPage) { playingId = null }
 
-        val infoFraction by animateFloatAsState(if (infoOpen) 0.46f else 0f, LumaMotion.springStandard(), label = "info")
+        // Spring vượt đích có thể cho giá trị âm hoặc > 0.46; kẹp lại vì dùng làm fraction/kích thước layout.
+        val infoFractionRaw by animateFloatAsState(if (infoOpen) 0.46f else 0f, LumaMotion.springStandard(), label = "info")
+        val infoFraction = infoFractionRaw.coerceIn(0f, 0.46f)
         val chromeAlpha by animateFloatAsState(
             if (focus || phase != Phase.BROWSING || dragAnim.value != Offset.Zero) 0f else 1f,
             tween(LumaMotion.CHROME_MS), label = "chrome",
